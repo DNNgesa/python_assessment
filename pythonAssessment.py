@@ -23,6 +23,18 @@ def calculate_average_word_length(text):
     total_chars = sum(len(word) for word in words)
     return total_chars / len(words)
 
+def count_paragraphs(text):
+    if not text or not text.strip():
+        return 1
+    paragraphs = [p for p in re.split(r"\r?\n\s*\r?\n", text.strip()) if p.strip()]
+    return len(paragraphs)
+
+def count_sentences(text):
+    if not text or not text.strip():
+        return 1
+    sentences = [s for s in re.split(r"[.!?]+", text.strip()) if s.strip()]
+    return len(sentences)
+
 
 if __name__ == "__main__":
     with open("News Article for Python Assessment.txt", "r", encoding="utf-8") as file:
@@ -35,3 +47,5 @@ if __name__ == "__main__":
     print(f"Occurrences of '{target_word}': {word_count}")
     print(f"Most common word: '{common_word}'")
     print(f"Average word length: {avg_length:.2f}")
+    print(f"Number of paragraphs: {count_paragraphs(article_text)}")
+    print(f"Number of sentences: {count_sentences(article_text)}")

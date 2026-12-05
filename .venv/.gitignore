@@ -1,2 +1,12 @@
 .venv/
 __pycache__/
+.vscode/
+
+coinToss.py
+cookies.py
+guessGame.py
+square.py
+converter.py
+
+'''Input Validation'''
+pattern.py

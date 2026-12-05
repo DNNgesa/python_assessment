@@ -5,9 +5,18 @@ from collections import Counter
 def count_specific_word(text, search_word):
     if not text or not search_word:
         return 0
+
     words = re.findall(r"[a-z0-9]+", text.lower())
     target = search_word.lower().strip()
-    return words.count(target)
+    count = 0
+
+    for word in words:
+        if word == target:
+            count += 1
+        else:
+            continue
+
+    return count
 
 
 def identify_most_common_word(text):

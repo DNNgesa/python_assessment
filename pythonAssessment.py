@@ -18,19 +18,26 @@ def count_specific_word(text, search_word):
 
     return count
 
-
 def identify_most_common_word(text):
     words = re.findall(r"[a-z0-9]+", text.lower())
     return Counter(words).most_common(1)[0][0] if words else None
 
 def calculate_average_word_length(text):
-    if not text:
+    if not text or not text.strip():
         return 0
-    words = re.findall(r"[A-Za-z0-9]+", text)
-    if not words:
-        return 0
-    total_chars = sum(len(word) for word in words)
-    return total_chars / len(words)
+    else:
+        words = re.findall(r"[A-Za-z0-9]+", text)
+        if not words:
+            return 0
+
+        total_chars = 0
+        index = 0
+        while index < len(words):
+            total_chars += len(words[index])
+            index += 1
+
+        return total_chars / len(words)
+
 
 def count_paragraphs(text):
     if not text or not text.strip():
